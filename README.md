@@ -1,0 +1,41 @@
+# Heirloom
+
+**Gift a share. Start an heirloom.**
+
+Heirloom wraps a slice of a real company (Tesla, NVIDIA, Apple) into a gift link anyone can open, built on Robinhood Chain.
+
+> Status: early development. The site has an interactive demo with illustrative prices. Nothing moves real money yet.
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) installed. Then, from this folder:
+
+```bash
+node serve.js
+```
+
+Open http://localhost:5173 in your browser.
+
+## What's in here
+
+| File | What it does |
+|---|---|
+| `index.html` | The page structure: all the sections and text |
+| `styles.css` | The look: colours, fonts, layout, animations |
+| `app.js` | The interactive gift demo |
+| `assets/logo.svg` | The Heirloom seal logo |
+| `serve.js` | A tiny local server for previewing the site |
+
+## Roadmap
+
+- [x] Landing page and interactive gift demo
+- [ ] Gift vault smart contract on Robinhood Chain testnet
+- [ ] Real gift links and claim flow on testnet
+- [ ] X (Twitter) brand kit
+- [ ] $HEIRLOOM token
+
+## Ticker
+
+`$HEIRLOOM` has not launched. No contract address is official until it's posted on this site and on our X account.
+
+*Nothing here is financial advice.*
