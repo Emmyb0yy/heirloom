@@ -17,10 +17,11 @@ const STOCKS = [
   { ticker: "AMZN", name: "Amazon", price: 231.1 },
   { ticker: "MSFT", name: "Microsoft", price: 498.7 },
   { ticker: "GOOGL", name: "Alphabet", price: 252.3 },
-  { ticker: "HOOD", name: "Robinhood", price: 128.4 },
+  { ticker: "META", name: "Meta", price: 712.9 },
   { ticker: "PLTR", name: "Palantir", price: 182.5 },
 ];
-const MARQUEE = [...STOCKS, { ticker: "META", name: "Meta" }, { ticker: "COIN", name: "Coinbase" }, { ticker: "AMD", name: "AMD" }, { ticker: "NFLX", name: "Netflix" }];
+// Every ticker here is a canonical Robinhood Stock Token (see config/stock-tokens.mainnet.json).
+const MARQUEE = [...STOCKS, { ticker: "AMD", name: "AMD" }, { ticker: "AVGO", name: "Broadcom" }, { ticker: "COIN", name: "Coinbase" }, { ticker: "NFLX", name: "Netflix" }, { ticker: "SPY", name: "S&P 500 ETF" }, { ticker: "QQQ", name: "Nasdaq-100 ETF" }];
 const AMOUNTS = [10, 25, 50, 100];
 const OCCASIONS = ["Birthday", "Graduation", "New baby", "Wedding", "Holidays", "Just because"];
 
