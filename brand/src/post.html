@@ -1,0 +1,113 @@
+<!doctype html>
+<html><head><meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet" />
+<link rel="stylesheet" href="brand.css" />
+<style>
+  /* X post image: 1600x900 (16:9) */
+  body { width: 1600px; height: 900px; }
+  .canvas { width: 1600px; height: 900px; padding: 90px 100px; }
+  .glow.a { width: 900px; height: 900px; background: #6b4a16; opacity: .5; top: -380px; right: -160px; }
+  .glow.b { width: 700px; height: 700px; background: #3a1214; opacity: .55; bottom: -420px; left: -200px; }
+  .brandline { position: absolute; left: 100px; bottom: 70px; display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; z-index: 2; }
+  .brandline img { width: 40px; height: 40px; }
+  .brandline span.dim { font-family: var(--mono); font-weight: 500; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-left: 18px; }
+  h1 { font-size: 112px; line-height: .98; letter-spacing: -0.05em; font-weight: 600; position: relative; z-index: 2; }
+  h2 { font-size: 92px; line-height: 1; letter-spacing: -0.045em; font-weight: 600; position: relative; z-index: 2; }
+  .lede { font-size: 30px; color: #cdc5b5; margin-top: 30px; max-width: 760px; line-height: 1.35; letter-spacing: -0.01em; position: relative; z-index: 2; }
+  .v { display: none; }
+  .v.on { display: block; }
+
+  /* v1 intro */
+  .v1 .stage { position: absolute; right: 110px; top: 150px; width: 520px; transform: rotate(-5deg); }
+  .v1 .stage .cert-amount { font-size: 66px; }
+  .v1 .stage .cert-kicker { font-size: 21px; }
+  .v1 .stage .cert-to, .v1 .stage .cert-line { font-size: 16px; }
+  .v1 h1 { max-width: 820px; margin-top: 70px; }
+
+  /* v2 steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 70px; position: relative; z-index: 2; }
+  .step { padding: 34px; border-radius: 26px; background: rgba(255,244,222,.04); border: 1px solid rgba(255,238,205,.12); min-height: 300px; }
+  .step .n { font-family: var(--mono); color: var(--gold); font-size: 18px; }
+  .step h3 { font-size: 58px; letter-spacing: -0.04em; font-weight: 600; margin: 14px 0 14px; }
+  .step p { font-size: 23px; color: #cdc5b5; line-height: 1.4; }
+
+  /* v3 trust */
+  .rules { margin-top: 56px; display: grid; gap: 18px; position: relative; z-index: 2; max-width: 1150px; }
+  .rule { display: flex; gap: 22px; align-items: baseline; font-size: 34px; letter-spacing: -0.02em; }
+  .rule b { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; transform: translateY(6px); }
+  .yes b { background: var(--gold); color: #1b1408; }
+  .no b { background: transparent; border: 1.5px solid #ff9a8f; color: #ff9a8f; }
+  .rule span.dim { color: var(--dim); }
+
+  /* v4 safety */
+  .v4 { text-align: center; }
+  .v4 .eyebrow { margin-top: 40px; }
+  .ticker { font-size: 200px; font-weight: 700; letter-spacing: -0.06em; line-height: 1; margin-top: 30px; position: relative; z-index: 2;
+    background: linear-gradient(180deg, #fff3d6, var(--gold) 60%, var(--gold-lo)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ca { display: inline-flex; gap: 18px; align-items: center; margin-top: 40px; padding: 22px 30px; border-radius: 20px; border: 1.5px dashed rgba(255,238,205,.25); font-family: var(--mono); font-size: 26px; color: var(--dim); position: relative; z-index: 2; }
+  .ca em { font-style: normal; color: var(--gold); border: 1px solid rgba(240,195,106,.4); padding: 4px 12px; border-radius: 999px; font-size: 18px; }
+  .v4 .lede { margin: 34px auto 0; max-width: 980px; }
+</style></head>
+<body><div class="canvas">
+  <div class="glow a"></div><div class="glow b"></div>
+
+  <!-- 1. Introducing -->
+  <section class="v v1" data-v="1">
+    <p class="eyebrow">Introducing Heirloom</p>
+    <h1>Give someone a piece of <span class="accent">the future.</span></h1>
+    <p class="lede">Wrap Robinhood Stock Tokens into a gift link anyone can open.</p>
+    <div class="stage">
+      <div class="cert">
+        <div class="cert-foil"></div>
+        <div class="cert-inner">
+          <div class="cert-top"><span>No. 000001</span><span><i></i>Robinhood Chain</span></div>
+          <p class="cert-kicker">Certificate of Heirloom</p>
+          <p class="cert-to">For <b>Ada</b></p>
+          <p class="cert-amount">0.1343<span>NVDA</span></p>
+          <p class="cert-line">NVIDIA stock token · from <b>Grandpa Joe</b></p>
+          <div class="cert-foot"><span class="wax">H</span><span class="cert-open">Opens at 18</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. How it works -->
+  <section class="v v2" data-v="2">
+    <p class="eyebrow">How it works</p>
+    <h2>Wrap. Send. <span class="accent">Claim.</span></h2>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><h3>Wrap</h3><p>Pick a Stock Token and an amount. It's locked in a public gift vault.</p></div>
+      <div class="step"><span class="n">02</span><h3>Send</h3><p>Share one link. Add a message and an opening date, like an 18th birthday.</p></div>
+      <div class="step"><span class="n">03</span><h3>Claim</h3><p>They open the link, see their certificate, and claim it to their wallet.</p></div>
+    </div>
+  </section>
+
+  <!-- 3. Trust -->
+  <section class="v v3" data-v="3">
+    <p class="eyebrow">Built so we can't touch your gift</p>
+    <h2>Your gift. <span class="accent">Not ours.</span></h2>
+    <div class="rules">
+      <p class="rule yes"><b>✓</b><span>Until it's claimed, only <u>you</u> can take a gift back</span></p>
+      <p class="rule yes"><b>✓</b><span>Only official Robinhood Stock Tokens. <span class="dim">Look-alikes refused.</span></span></p>
+      <p class="rule yes"><b>✓</b><span>A copied claim can't be redirected to another wallet</span></p>
+      <p class="rule no"><b>×</b><span>Heirloom can't move, freeze or take any gift. <span class="dim">No pause. No withdraw.</span></span></p>
+      <p class="rule yes"><b>✓</b><span>Open source on GitHub, with 27 passing tests</span></p>
+    </div>
+  </section>
+
+  <!-- 4. Token safety -->
+  <section class="v v4" data-v="4">
+    <p class="eyebrow">The community token</p>
+    <div class="ticker">$HEIRLOOM</div>
+    <div class="ca">CA: not launched yet <em>soon</em></div>
+    <p class="lede">The only official address will be posted on this account and on our website. We'll never DM you first.</p>
+  </section>
+
+  <div class="brandline"><img src="../../assets/logo.svg" alt="" /> Heirloom <span class="dim">Robinhood Chain</span></div>
+  <div class="grain"></div>
+</div>
+<script>
+  const v = (location.hash.match(/v=(\d)/) || [, "1"])[1];
+  document.querySelector(`[data-v="${v}"]`).classList.add("on");
+</script>
+</body></html>

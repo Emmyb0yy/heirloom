@@ -1,0 +1,45 @@
+<!doctype html>
+<html><head><meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Geist+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet" />
+<link rel="stylesheet" href="brand.css" />
+<style>
+  body { width: 800px; height: 800px; }
+  .canvas { width: 800px; height: 800px; display: grid; place-items: center;
+    background: radial-gradient(70% 70% at 50% 40%, #2a1a0e, #0d0a07 70%); }
+  .glow.a { width: 520px; height: 520px; background: #6b4a16; opacity: .55; top: 60px; left: 140px; }
+  .seal { position: relative; width: 560px; height: 560px; }
+  .seal svg { width: 100%; height: 100%; filter: drop-shadow(0 30px 60px rgba(0,0,0,.6)) drop-shadow(0 0 50px rgba(179,38,46,.35)); }
+</style></head>
+<body><div class="canvas">
+  <div class="glow a"></div>
+  <div class="seal">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="wax" cx="38%" cy="32%" r="75%">
+          <stop offset="0" stop-color="#e0565d"/><stop offset=".5" stop-color="#b3262e"/><stop offset="1" stop-color="#5c0f13"/>
+        </radialGradient>
+        <radialGradient id="inner" cx="50%" cy="45%" r="60%">
+          <stop offset="0" stop-color="#a82129"/><stop offset="1" stop-color="#7a161c"/>
+        </radialGradient>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffe2a3"/><stop offset=".5" stop-color="#f0c36a"/><stop offset="1" stop-color="#c18b34"/>
+        </linearGradient>
+      </defs>
+      <!-- irregular wax edge -->
+      <path fill="url(#wax)" d="M100 6c9 0 13 6 21 7s15-3 22 2 6 12 12 17 14 4 18 12-1 14 2 22 10 11 9 20-8 12-9 20 5 15 0 22-13 6-19 12-5 14-13 18-14-2-22 1-12 10-21 10-13-7-21-8-15 3-22-2-6-12-12-17-14-4-18-12 1-14-2-22-10-11-9-20 8-12 9-20-5-15 0-22 13-6 19-12 5-14 13-18 14 2 22-1 12-10 21-10z"/>
+      <circle cx="100" cy="100" r="68" fill="url(#inner)"/>
+      <circle cx="100" cy="100" r="68" fill="none" stroke="#5a0d12" stroke-opacity=".5" stroke-width="3"/>
+      <circle cx="100" cy="100" r="60" fill="none" stroke="url(#gold)" stroke-width="1.6" stroke-dasharray="2 4"/>
+      <!-- H monogram with sprout -->
+      <g stroke="url(#gold)" stroke-linecap="round" fill="none">
+        <path d="M76 66v68M124 66v68M76 101h48" stroke-width="9"/>
+        <path d="M68 66h16M116 66h16M68 134h16M116 134h16" stroke-width="5"/>
+      </g>
+      <path d="M100 101c0-13 5-21 16-24-2 11-8 19-16 24z" fill="url(#gold)"/>
+      <path d="M100 101c0-10-5-16-13-18 1 8 6 14 13 18z" fill="#ffe2a3"/>
+      <!-- highlight -->
+      <ellipse cx="74" cy="52" rx="30" ry="12" fill="#fff" opacity=".12" transform="rotate(-30 74 52)"/>
+    </svg>
+  </div>
+  <div class="grain"></div>
+</div></body></html>

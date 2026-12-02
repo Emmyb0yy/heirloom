@@ -58,7 +58,7 @@ then open the link and claim it with **Local test account B**.
 - [x] Landing page and interactive gift demo
 - [ ] Gift vault smart contract (tested on testnet 46630, launched on mainnet 4663)
 - [ ] Real gift links and claim flow on Robinhood Chain mainnet
-- [ ] X (Twitter) brand kit
+- [x] X (Twitter) brand kit: see [`brand/x-kit.md`](brand/x-kit.md)
 - [ ] $HEIRLOOM token
 
 ## Ticker

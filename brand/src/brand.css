@@ -1,0 +1,63 @@
+/* Shared look for Heirloom brand images (rendered to PNG). */
+:root {
+  --bg: #090807;
+  --text: #f6efe2;
+  --dim: #a59d8e;
+  --gold: #f0c36a;
+  --gold-hi: #ffe2a3;
+  --gold-lo: #c18b34;
+  --wax: #b3262e;
+  --paper: #f7f0e2;
+  --paper-ink: #231d12;
+  --paper-gold: #a77a30;
+  --sans: "Geist", system-ui, sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+  --mono: "Geist Mono", ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow: hidden; }
+.canvas { position: relative; overflow: hidden; background: var(--bg); }
+.glow { position: absolute; border-radius: 50%; filter: blur(90px); }
+.grain {
+  position: absolute; inset: 0; opacity: .07; pointer-events: none; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.accent {
+  font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em;
+  background: linear-gradient(100deg, var(--gold-lo), var(--gold-hi) 45%, var(--gold) 70%, var(--gold-lo));
+  -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em;
+}
+.eyebrow { font-family: var(--mono); font-size: 14px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+
+/* certificate */
+.cert {
+  position: relative; border-radius: 14px; padding: 10px; color: var(--paper-ink);
+  background: radial-gradient(130% 90% at 50% 0%, #fffaf0, var(--paper) 55%, #ebdfc6);
+  box-shadow: 0 40px 90px -20px rgba(0,0,0,.75), 0 0 80px -20px rgba(240,195,106,.3);
+}
+.cert-foil {
+  position: absolute; inset: 0; border-radius: 14px; mix-blend-mode: color-dodge; opacity: .5;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,200,120,.35) 45%, rgba(170,220,255,.22) 52%, transparent 65%);
+}
+.cert-inner {
+  position: relative; border: 1.5px solid #c49a52; border-radius: 9px; padding: 22px 26px 18px; text-align: center;
+  outline: 1px solid rgba(196,154,82,.55); outline-offset: -6px;
+  background-image: repeating-radial-gradient(circle at 50% 120%, rgba(167,122,48,.06) 0 1px, transparent 1px 7px);
+}
+.cert-top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--paper-gold); }
+.cert-top i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #3aa76d; margin-right: 6px; vertical-align: 1px; }
+.cert-kicker { font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--paper-gold); margin-top: 14px; }
+.cert-to { font-size: 14px; color: #5a4c30; }
+.cert-to b { color: var(--paper-ink); }
+.cert-amount { font-size: 54px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; margin-top: 4px; }
+.cert-amount span { font-family: var(--mono); font-size: 16px; font-weight: 500; color: var(--paper-gold); letter-spacing: 0; margin-left: 8px; }
+.cert-line { font-size: 13px; color: #5a4c30; margin-top: 2px; }
+.cert-line b { color: var(--paper-ink); }
+.cert-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+.wax {
+  width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #d8434b, var(--wax) 55%, #6e1217);
+  color: #f5d9b0; font-family: var(--serif); font-size: 20px;
+  box-shadow: inset 0 -3px 6px rgba(0,0,0,.35), 0 3px 8px rgba(110,18,23,.35);
+}
+.cert-open { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--paper-gold); }

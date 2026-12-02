@@ -1,0 +1,65 @@
+<!doctype html>
+<html><head><meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Geist+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet" />
+<link rel="stylesheet" href="brand.css" />
+<style>
+  /* X header: 1500x500. Profile photo covers the bottom-left on desktop, so key content sits center/right. */
+  body { width: 1500px; height: 500px; }
+  .canvas { width: 1500px; height: 500px; }
+  .glow.a { width: 700px; height: 700px; background: #6b4a16; opacity: .55; top: -260px; right: 80px; }
+  .glow.b { width: 500px; height: 500px; background: #3a1214; opacity: .6; bottom: -300px; left: -120px; }
+  .dust i { position: absolute; border-radius: 50%; background: var(--gold); }
+  .copy { position: absolute; left: 380px; top: 104px; width: 640px; }
+  .copy h1 { font-size: 78px; line-height: 1; letter-spacing: -0.045em; font-weight: 600; margin-top: 18px; }
+  .copy p { margin-top: 22px; font-size: 21px; color: #cdc5b5; letter-spacing: -0.01em; }
+  .copy p b { color: var(--text); font-weight: 600; }
+  .stage { position: absolute; right: 70px; top: 52px; width: 380px; transform: rotate(-5deg); }
+  .stage .cert-amount { font-size: 48px; }
+  .chip { position: absolute; display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 13px; font-size: 14px;
+    background: rgba(20,17,13,.82); border: 1px solid rgba(255,238,205,.16); box-shadow: 0 16px 36px rgba(0,0,0,.45); }
+  .chip b { color: var(--gold); }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; background: #8fe0ad; box-shadow: 0 0 0 5px rgba(143,224,173,.15); }
+  .chip.one { right: 400px; top: 70px; }
+  .chip.two { right: 40px; bottom: 54px; }
+  .foot { position: absolute; right: 470px; bottom: 34px; font-family: var(--mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+</style></head>
+<body><div class="canvas">
+  <div class="glow a"></div><div class="glow b"></div>
+  <div class="dust" id="dust"></div>
+
+  <div class="copy">
+    <p class="eyebrow">Gift a share · Start an heirloom</p>
+    <h1>Give someone a piece of <span class="accent">the future.</span></h1>
+    <p>Wrap Robinhood Stock Tokens into a <b>gift link</b> anyone can open.</p>
+  </div>
+
+  <div class="stage">
+    <div class="cert">
+      <div class="cert-foil"></div>
+      <div class="cert-inner">
+        <div class="cert-top"><span>No. 000001</span><span><i></i>Robinhood Chain</span></div>
+        <p class="cert-kicker">Certificate of Heirloom</p>
+        <p class="cert-to">For <b>Ada</b></p>
+        <p class="cert-amount">0.1343<span>NVDA</span></p>
+        <p class="cert-line">NVIDIA stock token · from <b>Grandpa Joe</b></p>
+        <div class="cert-foot"><span class="wax">H</span><span class="cert-open">Opens at 18</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="chip one"><b>+1</b> heirloom wrapped</div>
+  <div class="chip two"><i></i> Sealed until 2033</div>
+  <div class="foot">Built on Robinhood Chain</div>
+
+  <div class="grain"></div>
+</div>
+<script>
+  // deterministic gold dust
+  let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const d = document.getElementById("dust");
+  for (let i = 0; i < 70; i++) {
+    const e = document.createElement("i"), z = r() * 2.6 + .6;
+    Object.assign(e.style, { left: r() * 1500 + "px", top: r() * 500 + "px", width: z + "px", height: z + "px", opacity: (r() * .6 + .15).toFixed(2) });
+    d.appendChild(e);
+  }
+</script>
+</body></html>
