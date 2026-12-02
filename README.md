@@ -29,8 +29,8 @@ Open http://localhost:5173 in your browser.
 ## Roadmap
 
 - [x] Landing page and interactive gift demo
-- [ ] Gift vault smart contract on Robinhood Chain testnet
-- [ ] Real gift links and claim flow on testnet
+- [ ] Gift vault smart contract (tested on testnet 46630, launched on mainnet 4663)
+- [ ] Real gift links and claim flow on Robinhood Chain mainnet
 - [ ] X (Twitter) brand kit
 - [ ] $HEIRLOOM token
 

@@ -4,21 +4,33 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Heirloom · Gift a share. Start an heirloom.</title>
-  <meta name="description" content="Heirloom lets you gift a piece of a real company, like Tesla or NVIDIA, as a link anyone can open. Built on Robinhood Chain." />
+  <meta name="description" content="Heirloom wraps Robinhood Stock Tokens, like NVIDIA or Tesla, into a gift link anyone can open. Built on Robinhood Chain." />
   <meta property="og:title" content="Heirloom · Gift a share. Start an heirloom." />
   <meta property="og:description" content="Wrap a slice of a real company in a gift link. Built on Robinhood Chain." />
+  <meta name="theme-color" content="#090807" />
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="is-loading">
+
+  <!-- ============ SPLASH: wax seal stamp ============ -->
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash-seal">
+      <img src="assets/logo.svg" alt="" />
+    </div>
+    <p class="splash-word">Heirloom</p>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="aura" aria-hidden="true"><span></span><span></span><span></span></div>
 
   <!-- ============ NAV ============ -->
-  <header class="nav">
+  <header class="nav" id="nav">
     <a class="brand" href="#top" aria-label="Heirloom home">
-      <img src="assets/logo.svg" alt="" width="30" height="30" />
+      <img src="assets/logo.svg" alt="" width="28" height="28" />
       <span>Heirloom</span>
     </a>
     <nav class="nav-links">
@@ -27,290 +39,379 @@
       <a href="#token">$HEIRLOOM</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <span class="pill pill-live"><span class="dot"></span>Building on Robinhood Chain testnet</span>
+    <a class="btn btn-light btn-sm magnetic" href="#demo">Launch app</a>
   </header>
 
   <main id="top">
 
     <!-- ============ HERO ============ -->
-    <section class="hero">
+    <section class="hero" id="hero">
+      <canvas class="dust" id="dust" aria-hidden="true"></canvas>
+
       <div class="hero-copy">
-        <p class="eyebrow">Gift a share · Start an heirloom</p>
-        <h1>Give someone a piece of <em>the future.</em></h1>
-        <p class="lede">
-          Heirloom wraps a slice of a real company (Tesla, NVIDIA, Apple) into a gift link anyone can open.
-          No brokerage account to receive it. Just a link, a name and a story that grows.
+        <a class="badge reveal" href="#how">
+          <span class="badge-tag">BUILDING</span>
+          Coming to Robinhood Chain mainnet
+          <span class="arrow">→</span>
+        </a>
+        <h1 class="split" data-split>
+          Give someone a piece of <span class="accent">the future.</span>
+        </h1>
+        <p class="lede reveal" style="--d:.5s">
+          Heirloom wraps a slice of a real company (NVIDIA, Tesla, Apple) into a gift link anyone can open.
+          A link, a name, and a story that grows with them.
         </p>
-        <div class="cta-row">
-          <a class="btn btn-gold" href="#demo">Wrap a gift</a>
+        <div class="cta-row reveal" style="--d:.65s">
+          <a class="btn btn-gold magnetic" href="#demo">Wrap a gift <span class="arrow">→</span></a>
           <a class="btn btn-ghost" href="#how">How it works</a>
         </div>
-        <ul class="trust">
-          <li>Gift links that don't need a wallet</li>
-          <li>Time-locked heirlooms</li>
-          <li>Unclaimed gifts return to you</li>
-        </ul>
       </div>
 
-      <div class="hero-art" aria-hidden="true">
-        <div class="cert cert-hero">
-          <div class="cert-inner">
-            <div class="cert-top">
-              <span>No. 000001</span>
-              <img src="assets/logo.svg" alt="" width="44" height="44" />
-              <span>Robinhood Chain</span>
-            </div>
-            <p class="cert-kicker">Certificate of Heirloom</p>
-            <p class="cert-body">This certifies that <strong>Ada</strong> holds</p>
-            <p class="cert-amount">0.1343 <span>NVDA</span></p>
-            <p class="cert-body">a share of NVIDIA, gifted by <strong>Grandpa Joe</strong><br/>for an 18th birthday.</p>
-            <div class="cert-foot">
-              <span class="seal">Sealed</span>
-              <span class="mono">0x7a3f…c91e</span>
+      <div class="hero-stage reveal" style="--d:.35s" aria-hidden="true">
+        <div class="tilt" id="heroTilt">
+          <div class="cert">
+            <div class="cert-foil"></div>
+            <div class="cert-inner">
+              <div class="cert-top">
+                <span>No. 000001</span>
+                <span class="cert-chain"><i></i>Robinhood Chain</span>
+              </div>
+              <p class="cert-kicker">Certificate of Heirloom</p>
+              <p class="cert-to">For <strong>Ada</strong></p>
+              <p class="cert-amount">0.1343<span>NVDA</span></p>
+              <p class="cert-line">NVIDIA stock token · from <strong>Grandpa Joe</strong></p>
+              <div class="cert-foot">
+                <span class="wax">H</span>
+                <span class="cert-open">Opens at 18</span>
+              </div>
             </div>
           </div>
         </div>
+        <div class="float-chip chip-a"><b>+1</b> heirloom wrapped</div>
+        <div class="float-chip chip-b"><i class="live"></i> Sealed until 2033</div>
       </div>
+
+      <a class="scroll-cue" href="#lore" aria-label="Scroll down"><span></span></a>
     </section>
 
-    <!-- ============ LORE ============ -->
-    <section class="lore">
-      <p class="lore-line">
-        For generations, families gave children <em>paper stock certificates</em>, framed on a wall and forgotten in a drawer,
-        quietly growing for decades. Somewhere along the way, the tradition disappeared.
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-label="Stock tokens Heirloom plans to support">
+      <div class="marquee-track" id="marquee"></div>
+    </div>
+
+    <!-- ============ LORE (scroll-lit text) ============ -->
+    <section class="lore" id="lore">
+      <p class="eyebrow">The lore</p>
+      <p class="lore-text" data-scrub>
+        For generations, families gave children paper stock certificates. Framed on a wall. Forgotten in a drawer.
+        Quietly growing for decades. Somewhere along the way, the tradition disappeared.
+        <span class="hl">Heirloom brings it back.</span> Onchain, instant, and impossible to lose in a drawer.
       </p>
-      <p class="lore-line lore-strong">Heirloom brings it back. Onchain, instant, and impossible to lose in a drawer.</p>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats">
+      <div class="stat reveal-up"><b data-count="1" data-prefix="$">$1</b><span>smallest gift you can wrap</span></div>
+      <div class="stat reveal-up" style="--d:.08s"><b data-count="0">0</b><span>apps the recipient needs to install</span></div>
+      <div class="stat reveal-up" style="--d:.16s"><b data-count="30">30</b><span>days before an unclaimed gift returns to you</span></div>
+      <div class="stat reveal-up" style="--d:.24s"><b data-count="1">1</b><span>link. That's the whole gift.</span></div>
     </section>
 
     <!-- ============ DEMO ============ -->
     <section class="demo" id="demo">
-      <div class="section-head">
-        <p class="eyebrow">Live demo</p>
-        <h2>Wrap your first heirloom</h2>
-        <p class="muted">Pick a company, an amount and a message. This preview uses illustrative prices and never moves real money.</p>
+      <div class="section-head reveal-up">
+        <p class="eyebrow">Try it</p>
+        <h2>Wrap your first <span class="accent">heirloom.</span></h2>
+        <p class="sub">Pick a company, an amount and a message. This preview uses illustrative prices and never moves real money.</p>
       </div>
 
-      <div class="demo-grid">
-        <!-- Builder -->
-        <form class="builder" id="builder" autocomplete="off">
-          <fieldset>
-            <legend>1 · Choose a company</legend>
-            <div class="chips" id="stockChips" role="radiogroup" aria-label="Company"></div>
-          </fieldset>
+      <div class="app reveal-up">
+        <div class="app-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="app-url">getheirloom.xyz/wrap</span>
+          <span class="app-net"><i class="live"></i>Robinhood Chain · preview</span>
+        </div>
 
-          <fieldset>
-            <legend>2 · Choose an amount</legend>
-            <div class="chips" id="amountChips" role="radiogroup" aria-label="Amount"></div>
-            <label class="field small">
-              <span>Or a custom amount (USD)</span>
-              <input type="number" id="customAmount" min="1" max="10000" step="1" placeholder="e.g. 75" />
-            </label>
-          </fieldset>
-
-          <fieldset>
-            <legend>3 · Make it personal</legend>
-            <div class="two">
-              <label class="field"><span>To</span><input id="toName" maxlength="28" value="Ada" /></label>
-              <label class="field"><span>From</span><input id="fromName" maxlength="28" value="Grandpa Joe" /></label>
+        <div class="app-grid">
+          <!-- Builder -->
+          <form class="builder" id="builder" autocomplete="off">
+            <div class="step-block">
+              <p class="label"><span>01</span> Company</p>
+              <div class="chips" id="stockChips" role="radiogroup" aria-label="Company"></div>
             </div>
-            <label class="field">
-              <span>Occasion</span>
-              <select id="occasion">
-                <option>Birthday</option>
-                <option>Graduation</option>
-                <option>New baby</option>
-                <option>Wedding</option>
-                <option>Holidays</option>
-                <option>Just because</option>
-              </select>
-            </label>
-            <label class="field">
-              <span>Message</span>
-              <textarea id="message" maxlength="140" rows="2">Happy birthday! Watch this grow with you.</textarea>
-            </label>
-          </fieldset>
 
-          <fieldset>
-            <legend>4 · When can they open it?</legend>
-            <div class="chips" id="lockChips" role="radiogroup" aria-label="Unlock"></div>
-            <label class="field small" id="lockDateWrap" hidden>
-              <span>Opens on</span>
-              <input type="date" id="lockDate" />
-            </label>
-          </fieldset>
+            <div class="step-block">
+              <p class="label"><span>02</span> Amount</p>
+              <div class="amount-row">
+                <div class="chips" id="amountChips" role="radiogroup" aria-label="Amount"></div>
+                <label class="input-wrap mini">
+                  <span>$</span>
+                  <input type="number" id="customAmount" min="1" max="10000" step="1" placeholder="Custom" aria-label="Custom amount in USD" />
+                </label>
+              </div>
+            </div>
 
-          <button type="submit" class="btn btn-gold btn-wide">Wrap it</button>
-        </form>
+            <div class="step-block">
+              <p class="label"><span>03</span> Make it personal</p>
+              <div class="two">
+                <label class="field"><span>To</span><input id="toName" maxlength="28" value="Ada" /></label>
+                <label class="field"><span>From</span><input id="fromName" maxlength="28" value="Grandpa Joe" /></label>
+              </div>
+              <div class="chips occasions" id="occasionChips" role="radiogroup" aria-label="Occasion"></div>
+              <label class="field">
+                <span>Message <em id="msgCount">0/140</em></span>
+                <textarea id="message" maxlength="140" rows="2">Happy birthday! Watch this grow with you.</textarea>
+              </label>
+            </div>
 
-        <!-- Preview -->
-        <div class="preview">
-          <div class="tabs" role="tablist">
-            <button type="button" class="tab active" data-view="sender" role="tab">What you send</button>
-            <button type="button" class="tab" data-view="recipient" role="tab">What they see</button>
-          </div>
+            <div class="step-block">
+              <p class="label"><span>04</span> When can they open it?</p>
+              <div class="segmented" id="lockSeg" role="radiogroup" aria-label="Unlock">
+                <button type="button" role="radio" aria-checked="true" data-lock="now">Right away</button>
+                <button type="button" role="radio" aria-checked="false" data-lock="date">On a date</button>
+                <span class="seg-thumb"></span>
+              </div>
+              <label class="field" id="lockDateWrap" hidden>
+                <span>Opens on</span>
+                <input type="date" id="lockDate" />
+              </label>
+            </div>
 
-          <div class="view" id="senderView">
-            <div class="cert" id="certificate">
-              <div class="cert-inner">
-                <div class="cert-top">
-                  <span id="certNo">No. 000427</span>
-                  <img src="assets/logo.svg" alt="" width="44" height="44" />
-                  <span>Robinhood Chain</span>
+            <button type="submit" class="btn btn-gold btn-wide magnetic" id="wrapBtn">
+              <span class="btn-label">Wrap it</span>
+            </button>
+          </form>
+
+          <!-- Preview -->
+          <div class="preview">
+            <div class="tabs" role="tablist">
+              <button type="button" class="tab active" data-view="sender" role="tab">What you send</button>
+              <button type="button" class="tab" data-view="recipient" role="tab">What they see</button>
+              <span class="tab-thumb"></span>
+            </div>
+
+            <div class="view" id="senderView">
+              <div class="tilt tilt-sm" id="previewTilt">
+                <div class="cert" id="certificate">
+                  <div class="cert-foil"></div>
+                  <div class="cert-inner">
+                    <div class="cert-top">
+                      <span id="certNo">No. 000427</span>
+                      <span class="cert-chain"><i></i>Robinhood Chain</span>
+                    </div>
+                    <p class="cert-kicker">Certificate of Heirloom</p>
+                    <p class="cert-to">For <strong id="cTo">Ada</strong></p>
+                    <p class="cert-amount"><span id="cShares" class="num">0.1343</span><span id="cTicker">NVDA</span></p>
+                    <p class="cert-line"><span id="cName">NVIDIA stock token</span> · from <strong id="cFrom">Grandpa Joe</strong></p>
+                    <p class="cert-msg" id="cMsg">“Happy birthday! Watch this grow with you.”</p>
+                    <div class="cert-foot">
+                      <span class="wax" id="cWax">H</span>
+                      <span class="cert-open" id="cLock">Opens instantly</span>
+                    </div>
+                  </div>
+                  <div class="stamp" id="stamp" aria-hidden="true"><img src="assets/logo.svg" alt="" /></div>
                 </div>
-                <p class="cert-kicker">Certificate of Heirloom</p>
-                <p class="cert-body">This certifies that <strong id="cTo">Ada</strong> holds</p>
-                <p class="cert-amount"><span id="cShares">0.1343</span> <span id="cTicker">NVDA</span></p>
-                <p class="cert-body"><span id="cName">a share of NVIDIA</span>, gifted by <strong id="cFrom">Grandpa Joe</strong></p>
-                <p class="cert-msg" id="cMsg">“Happy birthday! Watch this grow with you.”</p>
-                <div class="cert-foot">
-                  <span class="seal" id="cSeal">Birthday</span>
-                  <span class="mono" id="cLock">Opens instantly</span>
+              </div>
+              <p class="price-note" id="priceNote">≈ $25 at an illustrative $186.20 per token</p>
+
+              <div class="link-box" id="linkBox" hidden>
+                <div class="link-head">
+                  <p class="label"><span>✓</span> Sealed. Here's your gift link</p>
+                </div>
+                <div class="link-row">
+                  <code id="giftLink"></code>
+                  <button type="button" class="btn btn-sm btn-ghost" id="copyLink">Copy</button>
+                </div>
+                <p class="tiny">Demo link only. It holds nothing. In the real app, the secret after <code>#</code> unlocks the gift and never reaches any server.</p>
+              </div>
+            </div>
+
+            <div class="view" id="recipientView" hidden>
+              <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the gift">
+                <div class="env-back"></div>
+                <div class="env-letter">
+                  <p class="cert-kicker">Certificate of Heirloom</p>
+                  <p class="env-amt"><span id="rShares">0.1343</span> <span id="rTicker">NVDA</span></p>
+                </div>
+                <div class="env-front"></div>
+                <div class="env-flap"></div>
+                <span class="env-seal">H</span>
+                <div class="env-copy">
+                  <p class="env-from">A gift from <strong id="eFrom">Grandpa Joe</strong></p>
+                  <p class="env-hint" id="eHint">Tap to open</p>
                 </div>
               </div>
-            </div>
-            <p class="price-note" id="priceNote">≈ $25 at an illustrative $186.20 per share</p>
-
-            <div class="link-box" id="linkBox" hidden>
-              <p class="link-label">Your gift link</p>
-              <div class="link-row">
-                <code id="giftLink"></code>
-                <button type="button" class="btn btn-small" id="copyLink">Copy</button>
+              <div class="confetti" id="confetti" aria-hidden="true"></div>
+              <div class="claim" id="claim" hidden>
+                <p class="claim-title">You've received <span id="rShares2">0.1343</span> <span id="rTicker2">NVDA</span></p>
+                <p class="sub" id="rMsg">“Happy birthday! Watch this grow with you.”</p>
+                <button type="button" class="btn btn-gold btn-wide" disabled>Claim · coming to mainnet</button>
+                <p class="tiny">Claiming will need an eligible wallet. Robinhood Stock Tokens aren't available everywhere.</p>
               </div>
-              <p class="tiny">Demo link only. It doesn't hold real funds. On testnet, the secret after <code>#</code> is what unlocks the gift, and it never reaches our servers.</p>
-            </div>
-          </div>
-
-          <div class="view" id="recipientView" hidden>
-            <div class="envelope" id="envelope">
-              <div class="env-flap"></div>
-              <div class="env-body">
-                <p class="env-from">A gift from <strong id="eFrom">Grandpa Joe</strong></p>
-                <p class="env-hint" id="eHint">Tap to open</p>
-              </div>
-            </div>
-            <div class="claim" id="claim" hidden>
-              <p class="claim-title">You've received <span id="rShares">0.1343</span> <span id="rTicker">NVDA</span></p>
-              <p class="muted" id="rMsg">“Happy birthday! Watch this grow with you.”</p>
-              <button type="button" class="btn btn-gold btn-wide" disabled>Claim with email · coming to testnet</button>
-              <p class="tiny">No wallet? No problem. Heirloom creates one for you when you claim.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ HOW ============ -->
+    <!-- ============ HOW (sticky story) ============ -->
     <section class="how" id="how">
-      <div class="section-head">
+      <div class="section-head reveal-up">
         <p class="eyebrow">How it works</p>
-        <h2>Wrap. Send. Claim.</h2>
-      </div>
-      <div class="steps">
-        <article class="step">
-          <span class="step-no">01</span>
-          <h3>Wrap</h3>
-          <p>Choose a tokenized stock and an amount. Heirloom places it in a gift vault, a smart contract only the link can open.</p>
-        </article>
-        <article class="step">
-          <span class="step-no">02</span>
-          <h3>Send</h3>
-          <p>Share the link however you like: text, email, a QR code in a birthday card. Add a message and an opening date.</p>
-        </article>
-        <article class="step">
-          <span class="step-no">03</span>
-          <h3>Claim</h3>
-          <p>They open the link, see their certificate and claim it. Unclaimed after 30 days? It returns to you automatically.</p>
-        </article>
+        <h2>Wrap. Send. <span class="accent">Claim.</span></h2>
       </div>
 
-      <div class="under-hood">
-        <h3>Under the hood</h3>
-        <ol>
-          <li><strong>Gift vault.</strong> Your stock token is locked in a contract with a hidden key's fingerprint, not the key itself.</li>
-          <li><strong>Secret link.</strong> The key lives only in the link after the <code>#</code>, which browsers never send to any server.</li>
-          <li><strong>Claim.</strong> Whoever holds the link proves they know the key, and the vault releases the stock to their wallet.</li>
-          <li><strong>Return to sender.</strong> After the expiry, only you can pull an unclaimed gift back.</li>
-        </ol>
+      <div class="story">
+        <div class="story-stage" aria-hidden="true">
+          <div class="stage-card">
+            <div class="stage-scene is-active" data-scene="0">
+              <div class="mini-cert">
+                <span class="mc-k">Wrapping</span>
+                <span class="mc-amt">$50 <b>TSLA</b></span>
+                <div class="mc-bar"><i></i></div>
+                <span class="mc-s">Locking in gift vault…</span>
+              </div>
+            </div>
+            <div class="stage-scene" data-scene="1">
+              <div class="bubble b-in">Happy 18th, Ada 🎂</div>
+              <div class="bubble b-in link">getheirloom.xyz/g/7azrK8Tu#k=•••••</div>
+              <div class="bubble b-out">wait what is this 👀</div>
+            </div>
+            <div class="stage-scene" data-scene="2">
+              <div class="mini-cert done">
+                <span class="mc-k">Claimed</span>
+                <span class="mc-amt">0.1212 <b>TSLA</b></span>
+                <span class="mc-s">Delivered to Ada's wallet · 2.1s</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-steps">
+          <article class="story-step is-active" data-step="0">
+            <span class="step-no">01</span>
+            <h3>Wrap</h3>
+            <p>Choose a Robinhood Stock Token and an amount. Heirloom locks it in a gift vault: a public smart contract only your link can open.</p>
+          </article>
+          <article class="story-step" data-step="1">
+            <span class="step-no">02</span>
+            <h3>Send</h3>
+            <p>Share the link however you like: a text, an email, a QR code inside a birthday card. Add a message and an opening date.</p>
+          </article>
+          <article class="story-step" data-step="2">
+            <span class="step-no">03</span>
+            <h3>Claim</h3>
+            <p>They open the link, see their certificate and claim it to their wallet. Not claimed in 30 days? Only you can take it back.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="hood reveal-up">
+        <div class="hood-item spot"><b>Gift vault</b><p>Your stock token sits in a contract that stores a fingerprint of a secret key, never the key itself.</p></div>
+        <div class="hood-item spot"><b>Secret link</b><p>The key lives only after the <code>#</code> in the link. Browsers never send that part to any server.</p></div>
+        <div class="hood-item spot"><b>Claim</b><p>Whoever holds the link proves they know the key, and the vault releases the gift to their wallet.</p></div>
+        <div class="hood-item spot"><b>Return to sender</b><p>After the expiry, an unclaimed gift can be pulled back, and only by you.</p></div>
       </div>
     </section>
 
     <!-- ============ FEATURES ============ -->
     <section class="features">
-      <article class="feature">
+      <article class="feature spot reveal-up">
+        <span class="f-icon">⏳</span>
         <h3>Time-locked heirlooms</h3>
-        <p>Gift now, open later. Set a date like an 18th birthday or a graduation, and the vault stays sealed until then.</p>
+        <p>Gift now, open later. Seal it until an 18th birthday or a graduation day.</p>
       </article>
-      <article class="feature">
-        <h3>No wallet needed to receive</h3>
-        <p>Recipients claim with an email. A wallet is created for them in the background.</p>
+      <article class="feature spot reveal-up" style="--d:.06s">
+        <span class="f-icon">🔗</span>
+        <h3>Just a link</h3>
+        <p>Text it, email it, print it as a QR code. The link is the gift.</p>
       </article>
-      <article class="feature">
+      <article class="feature spot reveal-up" style="--d:.12s">
+        <span class="f-icon">📜</span>
         <h3>Certificates worth keeping</h3>
-        <p>Every gift comes with a numbered certificate. Print it, frame it, share it.</p>
+        <p>Every gift is numbered, foil-stamped and shareable. Frame it if you want.</p>
       </article>
-      <article class="feature soon">
-        <h3>Family vaults <span class="pill">Soon</span></h3>
-        <p>A shared vault where a whole family adds to one child's heirloom over the years.</p>
+      <article class="feature spot reveal-up" style="--d:.18s">
+        <span class="f-icon">🏡</span>
+        <h3>Family vaults <em class="soon">Soon</em></h3>
+        <p>A shared vault where the whole family adds to one child's heirloom over the years.</p>
       </article>
     </section>
 
     <!-- ============ TOKEN ============ -->
     <section class="token" id="token">
-      <div>
-        <p class="eyebrow">The token</p>
-        <h2>$HEIRLOOM</h2>
-        <p>
-          $HEIRLOOM is the community token of the Heirloom project. It is not live yet.
-          When it launches, the only official contract address will be posted here and on our X account.
-        </p>
-      </div>
-      <div class="ca-box">
-        <p class="link-label">Contract address</p>
-        <p class="mono ca">Not launched. Ignore anyone claiming otherwise.</p>
-        <p class="tiny">Crypto tokens are volatile and you can lose what you put in. Nothing here is financial advice. Heirloom will never DM you first.</p>
+      <div class="token-card spot reveal-up">
+        <div class="token-left">
+          <p class="eyebrow">The token</p>
+          <h2 class="ticker">$HEIRLOOM</h2>
+          <p class="sub">The community token of the Heirloom project, launching on Robinhood Chain mainnet. The only official contract address will be posted here and on our X account.</p>
+        </div>
+        <div class="token-right">
+          <p class="label"><span>CA</span> Contract address</p>
+          <div class="ca-row"><code>Not launched yet</code><span class="pill">Soon</span></div>
+          <p class="tiny">Crypto tokens are volatile and you can lose what you put in. Nothing here is financial advice. Heirloom will never DM you first, and will never post a different address.</p>
+        </div>
       </div>
     </section>
 
     <!-- ============ FAQ ============ -->
     <section class="faq" id="faq">
-      <div class="section-head">
+      <div class="section-head reveal-up">
         <p class="eyebrow">FAQ</p>
         <h2>Questions</h2>
       </div>
-      <details>
-        <summary>Is this real stock?</summary>
-        <p>Heirloom uses tokenized stocks on Robinhood Chain: tokens that track the price of a real company's shares. Availability depends on your country. Today, Heirloom is a testnet demo, so no real stock or money moves.</p>
-      </details>
-      <details>
-        <summary>Does the person I gift need a wallet?</summary>
-        <p>No. They open the link and claim with an email. A wallet is created for them, and they can move their gift to their own wallet any time.</p>
-      </details>
-      <details>
-        <summary>What if they never claim it?</summary>
-        <p>After 30 days (or your chosen expiry), you can take an unclaimed gift back. Nobody else can.</p>
-      </details>
-      <details>
-        <summary>What if someone else gets the link?</summary>
-        <p>The link is the key, so treat it like cash in an envelope. Send it only to the person it's for. You can cancel an unclaimed gift at any time.</p>
-      </details>
-      <details>
-        <summary>Does Heirloom hold my money?</summary>
-        <p>No. Gifts sit in a public smart contract, not in a company account. Heirloom can't spend or move them.</p>
-      </details>
+      <div class="faq-list">
+        <details class="reveal-up">
+          <summary>Is this real stock?</summary>
+          <p>Heirloom gifts Robinhood Stock Tokens on Robinhood Chain. They track the price of a company's shares but don't give shareholder rights like voting. They're issued by Robinhood, aren't offered to U.S. persons, and availability depends on where you live.</p>
+        </details>
+        <details class="reveal-up">
+          <summary>Who can receive a gift?</summary>
+          <p>Anyone with the link can open it. To claim, the recipient needs a wallet that's eligible to hold Robinhood Stock Tokens where they live.</p>
+        </details>
+        <details class="reveal-up">
+          <summary>What if they never claim it?</summary>
+          <p>After 30 days (or the expiry you choose), you can take an unclaimed gift back. Nobody else can.</p>
+        </details>
+        <details class="reveal-up">
+          <summary>What if someone else gets the link?</summary>
+          <p>The link is the key, so treat it like cash in an envelope. Send it only to the person it's for. You can cancel an unclaimed gift any time.</p>
+        </details>
+        <details class="reveal-up">
+          <summary>Does Heirloom hold my money?</summary>
+          <p>No. Gifts sit in a public smart contract, not a company account. Heirloom can't spend or move them.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="final">
+      <h2 class="split" data-split data-onview>Start an <span class="accent">heirloom</span> today.</h2>
+      <a class="btn btn-gold magnetic" href="#demo">Wrap a gift <span class="arrow">→</span></a>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="brand">
-      <img src="assets/logo.svg" alt="" width="24" height="24" />
-      <span>Heirloom</span>
+    <div class="foot-top">
+      <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="24" height="24" /><span>Heirloom</span></a>
+      <nav><a href="#demo">Wrap</a><a href="#how">How it works</a><a href="#token">$HEIRLOOM</a><a href="#faq">FAQ</a></nav>
     </div>
     <p class="tiny">
-      Heirloom is in development on Robinhood Chain testnet. Prices shown are illustrative. Tokenized stock availability
-      varies by region. Nothing on this site is financial advice.
+      Heirloom is in development for Robinhood Chain mainnet (chain ID 4663). Prices shown are illustrative. Robinhood Stock Tokens
+      are not offered to U.S. persons, and availability varies by region. Heirloom is not affiliated with Robinhood. Nothing on this site is financial advice.
     </p>
     <p class="tiny">© <span id="year"></span> Heirloom</p>
+    <p class="mega" aria-hidden="true">Heirloom</p>
   </footer>
+
+  <!-- floating token bar -->
+  <div class="token-bar" id="tokenBar">
+    <i class="live"></i>
+    <b>$HEIRLOOM</b>
+    <span class="tb-dim">Launching on Robinhood Chain</span>
+    <a href="#token" class="btn btn-sm btn-gold">Details</a>
+    <button type="button" class="tb-close" id="tbClose" aria-label="Hide token bar">×</button>
+  </div>
 
   <script src="app.js"></script>
 </body>
