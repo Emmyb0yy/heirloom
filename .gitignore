@@ -14,6 +14,7 @@ artifacts/
 typechain-types/
 coverage/
 coverage.json
+config/deployments.local.json
 
 # OS junk
 .DS_Store

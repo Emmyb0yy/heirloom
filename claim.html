@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>You've received an heirloom</title>
+  <meta name="description" content="Someone wrapped a piece of a real company for you. Open your Heirloom gift." />
+  <meta name="theme-color" content="#090807" />
+  <!-- The gift secret lives after the # in this page's address. Never send this page's link to anyone but the recipient. -->
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body class="app-page claim-page">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="aura" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="Heirloom home">
+      <img src="assets/logo.svg" alt="" width="28" height="28" />
+      <span>Heirloom</span>
+    </a>
+    <span class="net-pill" id="netPill" hidden><i class="live"></i><span id="netName"></span></span>
+    <div class="connect">
+      <button type="button" class="btn btn-light btn-sm" id="connectBtn">Connect wallet</button>
+      <div class="connect-menu" id="connectMenu" hidden>
+        <button type="button" data-connect="wallet">Browser wallet <small>MetaMask, Rabby…</small></button>
+        <button type="button" data-connect="dev0" class="dev-only" hidden>Local test account A <small>fake money</small></button>
+        <button type="button" data-connect="dev1" class="dev-only" hidden>Local test account B <small>fake money</small></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="claim-main">
+    <!-- loading / problem states -->
+    <div class="claim-state" id="stateBox">
+      <div class="splash-seal small"><img src="assets/logo.svg" alt="" /></div>
+      <p class="sub" id="stateText">Unwrapping your gift…</p>
+    </div>
+
+    <!-- the gift -->
+    <div class="claim-wrap" id="giftView" hidden>
+      <p class="eyebrow" id="occasionLine">A gift for you</p>
+      <h1 class="claim-h1"><span id="hFrom">Someone</span> sent you <span class="accent">an heirloom.</span></h1>
+
+      <div class="envelope big" id="envelope" role="button" tabindex="0" aria-label="Open the gift">
+        <div class="env-back"></div>
+        <div class="env-letter">
+          <p class="cert-kicker">Certificate of Heirloom</p>
+          <p class="env-amt"><span id="eAmt">0</span> <span id="eSym">—</span></p>
+        </div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <span class="env-seal">H</span>
+        <div class="env-copy">
+          <p class="env-from">A gift from <strong id="eFrom">someone</strong></p>
+          <p class="env-hint" id="eHint">Tap to open</p>
+        </div>
+      </div>
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+      <div class="claim-card" id="claimCard" hidden>
+        <div class="tilt tilt-sm">
+          <div class="cert" id="certificate">
+            <div class="cert-foil"></div>
+            <div class="cert-inner">
+              <div class="cert-top">
+                <span id="certNo">No. 000000</span>
+                <span class="cert-chain"><i></i><span id="certChain">Robinhood Chain</span></span>
+              </div>
+              <p class="cert-kicker">Certificate of Heirloom</p>
+              <p class="cert-to">For <strong id="cTo">you</strong></p>
+              <p class="cert-amount"><span id="cAmount">0</span><span id="cTicker">—</span></p>
+              <p class="cert-line"><span id="cName">Stock token</span> · from <strong id="cFrom">someone</strong></p>
+              <p class="cert-msg" id="cMsg"></p>
+              <div class="cert-foot">
+                <span class="wax">H</span>
+                <span class="cert-open" id="cStatus">Ready to claim</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="claim-actions" id="claimActions">
+          <p class="status-line" id="statusLine"></p>
+          <button type="button" class="btn btn-gold btn-wide" id="claimBtn"><span class="btn-label">Connect wallet to claim</span></button>
+          <details class="alt-recipient">
+            <summary>Send it to a different wallet address</summary>
+            <label class="field"><span>Wallet address on Robinhood Chain</span><input id="altAddress" placeholder="0x…" spellcheck="false" /></label>
+          </details>
+          <p class="form-error" id="formError" role="alert"></p>
+          <p class="tiny">You'll need a wallet on Robinhood Chain with a little ETH for the network fee. Robinhood Stock Tokens aren't offered to U.S. persons, and availability varies by region.</p>
+        </div>
+
+        <div class="claimed-box" id="claimedBox" hidden>
+          <p class="claimed-title">It's yours. ✦</p>
+          <p class="sub" id="claimedText"></p>
+          <div class="result-actions">
+            <button type="button" class="btn btn-sm btn-ghost" id="watchToken">Show it in my wallet</button>
+            <a class="btn btn-sm btn-ghost" id="claimTx" target="_blank" rel="noopener" hidden>View transaction ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer app-footer">
+    <p class="tiny">Heirloom is not affiliated with Robinhood. Nothing here is financial advice. <a href="index.html">What is Heirloom?</a></p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/ethers-6.17.0.umd.min.js"></script>
+  <script src="js/heirloom-chain.js"></script>
+  <script src="js/claim.js"></script>
+</body>
+</html>

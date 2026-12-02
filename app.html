@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Heirloom · Wrap a gift</title>
+  <meta name="description" content="Wrap Robinhood Stock Tokens into a gift link on Robinhood Chain." />
+  <meta name="theme-color" content="#090807" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body class="app-page">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="aura" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="Heirloom home">
+      <img src="assets/logo.svg" alt="" width="28" height="28" />
+      <span>Heirloom</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="#mine">Your gifts</a>
+    </nav>
+    <span class="net-pill" id="netPill" hidden><i class="live"></i><span id="netName"></span></span>
+    <div class="connect">
+      <button type="button" class="btn btn-light btn-sm" id="connectBtn">Connect wallet</button>
+      <div class="connect-menu" id="connectMenu" hidden>
+        <button type="button" data-connect="wallet">Browser wallet <small>MetaMask, Rabby…</small></button>
+        <button type="button" data-connect="dev0" class="dev-only" hidden>Local test account A <small>fake money</small></button>
+        <button type="button" data-connect="dev1" class="dev-only" hidden>Local test account B <small>fake money</small></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="app-head">
+      <p class="eyebrow">Heirloom app</p>
+      <h1>Wrap a real <span class="accent">heirloom.</span></h1>
+      <p class="sub">Lock Robinhood Stock Tokens in the gift vault and get a link to send. Until it's claimed, you can always take it back.</p>
+    </section>
+
+    <div class="notice" id="notice" hidden></div>
+
+    <div class="app">
+      <div class="app-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="app-url">getheirloom.xyz/app</span>
+        <span class="app-net" id="acctLabel">Not connected</span>
+      </div>
+
+      <div class="app-grid">
+        <form class="builder" id="wrapForm" autocomplete="off">
+          <div class="step-block">
+            <p class="label"><span>01</span> Stock token</p>
+            <div class="chips" id="tokenChips" role="radiogroup" aria-label="Stock token">
+              <p class="tiny muted-inline">Connect a wallet to see your Stock Tokens.</p>
+            </div>
+            <p class="balance" id="balanceLine"></p>
+          </div>
+
+          <div class="step-block">
+            <p class="label"><span>02</span> Amount</p>
+            <div class="amount-big">
+              <input type="text" inputmode="decimal" id="amount" placeholder="0.00" aria-label="Amount of tokens" />
+              <span id="amountSym">—</span>
+              <button type="button" class="btn btn-sm btn-ghost" id="maxBtn">Max</button>
+            </div>
+          </div>
+
+          <div class="step-block">
+            <p class="label"><span>03</span> Make it personal</p>
+            <div class="two">
+              <label class="field"><span>To</span><input id="toName" maxlength="28" placeholder="Ada" /></label>
+              <label class="field"><span>From</span><input id="fromName" maxlength="28" placeholder="Grandpa Joe" /></label>
+            </div>
+            <div class="chips occasions" id="occasionChips" role="radiogroup" aria-label="Occasion"></div>
+            <label class="field">
+              <span>Message <em id="msgCount">0/140</em></span>
+              <textarea id="message" maxlength="140" rows="2" placeholder="Happy birthday! Watch this grow with you."></textarea>
+            </label>
+            <p class="tiny">Names and message travel inside the link only. They're never stored on the blockchain.</p>
+          </div>
+
+          <div class="step-block">
+            <p class="label"><span>04</span> When can they open it?</p>
+            <div class="segmented" id="lockSeg" role="radiogroup" aria-label="Unlock">
+              <button type="button" role="radio" aria-checked="true" data-lock="now">Right away</button>
+              <button type="button" role="radio" aria-checked="false" data-lock="date">On a date</button>
+              <span class="seg-thumb"></span>
+            </div>
+            <label class="field" id="lockDateWrap" hidden><span>Opens on</span><input type="date" id="lockDate" /></label>
+          </div>
+
+          <div class="step-block">
+            <p class="label"><span>05</span> Link expires</p>
+            <div class="chips" id="expiryChips" role="radiogroup" aria-label="Link expiry"></div>
+            <p class="tiny">After this, the link stops working. You can take back an unclaimed gift any time, even before it expires.</p>
+          </div>
+
+          <ol class="tx-steps" id="txSteps" hidden>
+            <li data-s="approve">Allow the vault to move your tokens</li>
+            <li data-s="wrap">Lock the gift in the vault</li>
+            <li data-s="link">Create your gift link</li>
+          </ol>
+
+          <button type="submit" class="btn btn-gold btn-wide" id="wrapBtn"><span class="btn-label">Connect wallet</span></button>
+          <p class="form-error" id="formError" role="alert"></p>
+        </form>
+
+        <div class="preview">
+          <div class="tilt tilt-sm">
+            <div class="cert" id="certificate">
+              <div class="cert-foil"></div>
+              <div class="cert-inner">
+                <div class="cert-top">
+                  <span id="certNo">No. ——————</span>
+                  <span class="cert-chain"><i></i><span id="certChain">Robinhood Chain</span></span>
+                </div>
+                <p class="cert-kicker">Certificate of Heirloom</p>
+                <p class="cert-to">For <strong id="cTo">someone special</strong></p>
+                <p class="cert-amount"><span id="cAmount">0</span><span id="cTicker">—</span></p>
+                <p class="cert-line"><span id="cName">Stock token</span> · from <strong id="cFrom">you</strong></p>
+                <p class="cert-msg" id="cMsg"></p>
+                <div class="cert-foot">
+                  <span class="wax">H</span>
+                  <span class="cert-open" id="cLock">Opens instantly</span>
+                </div>
+              </div>
+              <div class="stamp" aria-hidden="true"><img src="assets/logo.svg" alt="" /></div>
+            </div>
+          </div>
+
+          <div class="link-box" id="resultBox" hidden>
+            <p class="label"><span>✓</span> Wrapped. Here's your gift link</p>
+            <div class="link-row">
+              <code id="giftLink"></code>
+              <button type="button" class="btn btn-sm btn-ghost" id="copyLink">Copy</button>
+            </div>
+            <p class="warn">⚠ This link <b>is</b> the gift. Anyone who has it can claim it, and Heirloom can't recover it. Copy it now and send it only to the person it's for.</p>
+            <div class="result-actions">
+              <a class="btn btn-sm btn-ghost" id="openClaim" target="_blank" rel="noopener">Preview claim page ↗</a>
+              <a class="btn btn-sm btn-ghost" id="txLink" target="_blank" rel="noopener" hidden>View transaction ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="mine" id="mine">
+      <div class="mine-head">
+        <h2>Your gifts</h2>
+        <button type="button" class="btn btn-sm btn-ghost" id="refreshGifts">Refresh</button>
+      </div>
+      <div class="gift-list" id="giftList"><p class="sub">Connect a wallet to see gifts you've wrapped.</p></div>
+    </section>
+  </main>
+
+  <footer class="footer app-footer">
+    <p class="tiny">Heirloom is not affiliated with Robinhood. Robinhood Stock Tokens aren't offered to U.S. persons, and availability varies by region. Nothing here is financial advice.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/ethers-6.17.0.umd.min.js"></script>
+  <script src="js/heirloom-chain.js"></script>
+  <script src="js/wrap.js"></script>
+</body>
+</html>

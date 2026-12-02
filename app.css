@@ -1,0 +1,149 @@
+/* =========================================================
+   Heirloom · app pages (app.html, claim.html)
+   Builds on styles.css.
+   ========================================================= */
+
+.app-page .nav { gap: 14px; }
+.app-main { max-width: var(--max); margin: 0 auto; padding: 130px 28px 80px; }
+.app-head { max-width: 760px; margin-bottom: 36px; }
+.app-head h1 { font-size: clamp(44px, 6vw, 80px); }
+.app-head .sub { margin: 18px 0 0; max-width: 560px; }
+.muted-inline { margin: 0; }
+
+/* network + connect */
+.net-pill {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 12px; border-radius: 999px; font-size: 12.5px; color: var(--dim);
+  background: var(--surface); border: 1px solid var(--line); white-space: nowrap;
+}
+.nav-links + .net-pill { margin-left: 0; }
+.connect { position: relative; }
+.nav .connect { margin-left: auto; }
+.nav .net-pill + .connect { margin-left: 0; }
+.nav .net-pill[hidden] + .connect { margin-left: auto; }
+.connect-menu {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 70; min-width: 250px; padding: 6px;
+  border-radius: 16px; background: rgba(20, 17, 13, .96); border: 1px solid var(--line-2);
+  box-shadow: 0 30px 60px rgba(0,0,0,.55); backdrop-filter: blur(16px);
+  animation: viewIn .25s var(--ease);
+}
+.connect-menu button {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%;
+  padding: 11px 14px; border: 0; border-radius: 10px; background: transparent; color: var(--text);
+  font: 500 14.5px var(--sans); cursor: pointer; text-align: left;
+}
+.connect-menu button:hover { background: var(--surface-2); }
+.connect-menu small { color: var(--dim); font-size: 12px; font-weight: 400; }
+
+/* notice banner */
+.notice {
+  margin-bottom: 20px; padding: 14px 18px; border-radius: 14px; font-size: 14.5px; color: #e9dfcb;
+  background: rgba(240,195,106,.08); border: 1px solid rgba(240,195,106,.3);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+}
+.notice b { color: var(--gold-hi); }
+
+/* builder bits */
+.balance { margin: 12px 0 0; font-size: 13px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.amount-big {
+  display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 18px; border-radius: 16px;
+  background: rgba(0,0,0,.25); border: 1px solid var(--line);
+}
+.amount-big:focus-within { border-color: rgba(240,195,106,.7); box-shadow: 0 0 0 4px rgba(240,195,106,.08); }
+.amount-big input { border: 0; background: transparent; padding: 6px 0; font-size: 30px; font-weight: 600; letter-spacing: -0.03em; box-shadow: none !important; min-width: 0; }
+.amount-big span { font-family: var(--mono); color: var(--gold); font-size: 14px; }
+
+.tx-steps { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 8px; counter-reset: s; }
+.tx-steps li {
+  counter-increment: s; display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--dim);
+  padding: 10px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line);
+}
+.tx-steps li::before {
+  content: counter(s); flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  font: 500 11px var(--mono); border: 1px solid var(--line-2); color: var(--dim);
+}
+.tx-steps li[data-state="active"] { color: var(--text); border-color: rgba(240,195,106,.5); }
+.tx-steps li[data-state="active"]::before { border-color: var(--gold); border-top-color: transparent; animation: spin .8s linear infinite; content: ""; }
+.tx-steps li[data-state="done"] { color: var(--text); }
+.tx-steps li[data-state="done"]::before { content: "✓"; background: var(--gold); color: #1b1408; border-color: var(--gold); }
+.tx-steps li[data-state="error"] { color: #ff9a8f; border-color: rgba(255,120,110,.4); }
+.tx-steps li[data-state="error"]::before { content: "!"; border-color: #ff9a8f; color: #ff9a8f; }
+
+.form-error { min-height: 1.2em; margin: 12px 0 0; color: #ff9a8f; font-size: 14px; }
+#wrapBtn.busy .btn-label::after, #claimBtn.busy .btn-label::after {
+  content: ""; display: inline-block; width: 14px; height: 14px; margin-left: 10px; vertical-align: -2px;
+  border: 2px solid rgba(27,20,8,.3); border-top-color: #1b1408; border-radius: 50%; animation: spin .7s linear infinite;
+}
+
+.warn { margin: 14px 0 0; font-size: 13.5px; color: #f3d9a4; line-height: 1.5; }
+.result-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.link-row code { white-space: nowrap; min-width: 0; }
+.app-grid > * { min-width: 0; }
+
+/* your gifts */
+.mine { margin-top: 90px; }
+.mine-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.mine-head h2 { font-size: clamp(30px, 3.4vw, 44px); }
+.gift-list { display: grid; gap: 10px; }
+.gift-row {
+  display: grid; grid-template-columns: 70px 1.2fr 110px 1.6fr auto; align-items: center; gap: 16px;
+  padding: 16px 20px; border-radius: 16px;
+}
+.gr-id { font-family: var(--mono); color: var(--dim); }
+.gr-amt b { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.gr-amt em { font-style: normal; font-family: var(--mono); color: var(--gold); font-size: 13px; }
+.gr-status { justify-self: start; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--dim); }
+.gr-status[data-status="Open"] { color: var(--live); border-color: rgba(143,224,173,.4); }
+.gr-status[data-status="Sealed"] { color: var(--gold); border-color: rgba(240,195,106,.4); }
+.gr-status[data-status="Claimed"] { color: var(--text); }
+.gr-status[data-status="Expired"] { color: #ff9a8f; border-color: rgba(255,120,110,.35); }
+.gr-dates { color: var(--dim); font-size: 13.5px; }
+.gr-act { justify-self: end; }
+
+.app-footer { padding-bottom: 40px; }
+.app-footer a { color: var(--gold); }
+
+/* toast */
+.toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 90; max-width: min(520px, calc(100% - 32px));
+  padding: 12px 18px; border-radius: 14px; font-size: 14px; text-align: center;
+  background: rgba(20,17,13,.95); border: 1px solid var(--line-2); box-shadow: 0 20px 50px rgba(0,0,0,.5);
+  transform: translate(-50%, 160%); transition: transform .5s var(--ease-spring);
+}
+.toast.show { transform: translate(-50%, 0); }
+
+/* ---------- claim page ---------- */
+.claim-main { max-width: 720px; margin: 0 auto; padding: 130px 24px 80px; position: relative; }
+.claim-state { min-height: 60vh; display: grid; place-content: center; justify-items: center; gap: 18px; text-align: center; }
+.splash-seal.small { width: 84px; height: 84px; animation: stamp .9s var(--ease-spring) both, bob 4s ease-in-out 1s infinite; }
+.splash-seal.small img { width: 50px; }
+.claim-state.is-error .sub { color: #ffcfc8; max-width: 420px; }
+.claim-wrap { text-align: center; }
+.claim-h1 { font-size: clamp(38px, 6vw, 68px); margin-bottom: 36px; }
+.envelope.big { max-width: 520px; margin: 0 auto; height: 340px; }
+.envelope.big .env-back, .envelope.big .env-front { height: 250px; }
+.envelope.big .env-flap { bottom: 120px; height: 130px; }
+.envelope.big .env-letter { height: 190px; }
+.claim-card { margin-top: 30px; text-align: left; animation: viewIn .6s var(--ease); }
+.claim-actions { margin-top: 26px; padding: 24px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
+.status-line { margin: 0 0 16px; color: #e9dfcb; font-size: 15px; }
+.status-line:empty { display: none; }
+.alt-recipient { margin-top: 14px; }
+.alt-recipient summary { cursor: pointer; color: var(--dim); font-size: 13.5px; }
+.alt-recipient summary:hover { color: var(--text); }
+.alt-recipient input { font-family: var(--mono); font-size: 13px; }
+.claimed-box { margin-top: 26px; padding: 26px; border-radius: 22px; text-align: center; background: rgba(143,224,173,.06); border: 1px solid rgba(143,224,173,.35); animation: viewIn .6s var(--ease); }
+.claimed-title { font-size: 30px; font-weight: 600; letter-spacing: -0.03em; margin: 0 0 6px; }
+.claimed-box .result-actions { justify-content: center; }
+
+@media (max-width: 1000px) {
+  .net-pill { display: none !important; }
+  .gift-row { grid-template-columns: 60px 1fr auto; }
+  .gr-dates { grid-column: 1 / -1; }
+  .gr-status { grid-column: 3; grid-row: 1; justify-self: end; }
+  .gr-act { grid-column: 1 / -1; justify-self: start; }
+}
+@media (max-width: 600px) {
+  .app-main, .claim-main { padding-top: 110px; }
+  .envelope.big { height: 300px; }
+}

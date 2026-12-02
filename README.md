@@ -26,6 +26,23 @@ npm test        # compiles HeirloomVault and runs the test suite
 `contracts/HeirloomVault.sol` holds gifted Robinhood Stock Tokens until the gift link is used.
 Only canonical token addresses (`config/stock-tokens.mainnet.json`) are accepted.
 
+## Try the real app locally (fake money)
+
+Three terminals in this folder:
+
+```bash
+npx hardhat node                                          # 1. a pretend blockchain on your computer
+npx hardhat run scripts/deploy-local.js --network localhost   # 2. fake stock tokens + the vault
+node serve.js                                             # 3. the website
+```
+
+Open http://localhost:5173/app.html → **Connect wallet** → **Local test account A**, wrap a gift,
+then open the link and claim it with **Local test account B**.
+
+- `app.html` wraps gifts and lists "Your gifts" (with Take back)
+- `claim.html` opens a gift link and claims it
+- `config/deployments.json` says where the vault lives on each network (`vault: null` = not deployed yet)
+
 ## What's in here
 
 | File | What it does |
