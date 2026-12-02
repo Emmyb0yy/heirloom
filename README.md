@@ -16,6 +16,16 @@ node serve.js
 
 Open http://localhost:5173 in your browser.
 
+## Smart contract
+
+```bash
+npm install     # first time only
+npm test        # compiles HeirloomVault and runs the test suite
+```
+
+`contracts/HeirloomVault.sol` holds gifted Robinhood Stock Tokens until the gift link is used.
+Only canonical token addresses (`config/stock-tokens.mainnet.json`) are accepted.
+
 ## What's in here
 
 | File | What it does |

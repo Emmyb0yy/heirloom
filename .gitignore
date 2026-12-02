@@ -10,6 +10,10 @@ node_modules/
 dist/
 out/
 cache/
+artifacts/
+typechain-types/
+coverage/
+coverage.json
 
 # OS junk
 .DS_Store
